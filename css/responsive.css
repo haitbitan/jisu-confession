@@ -1,0 +1,476 @@
+/* ==========================================================================
+   JISU Confession — Responsive Breakpoints (responsive.css)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+
+  .confession-feed {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-create-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 600;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 550;
+    background-color: rgba(28, 25, 23, 0.45);
+  }
+
+  .admin-sidebar-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 52px;
+  }
+
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  /* Keep only the bottom bar fixed on mobile to stay well within sticky height limits */
+  .site-header {
+    position: static;
+    padding: 0;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    min-height: 52px;
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+  }
+
+  /* Compact Pharmacy hero card so the feed sits near the top of the mobile viewport */
+  .hero-section {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .hero-grid {
+    padding: var(--space-6) var(--space-5);
+    border-radius: 24px;
+  }
+
+  .hero-kicker {
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-base);
+    line-height: 1.55;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-cta-row {
+    gap: var(--space-3);
+  }
+
+  .feed-section {
+    padding-block: var(--space-3) var(--space-10);
+  }
+
+  .feed-toolbar {
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding: var(--space-4);
+    border-radius: 24px;
+  }
+
+  .feed-search-row {
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-3);
+  }
+
+  .search-field-wrap {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  .search-input,
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 1rem;
+  }
+
+  #categories {
+    padding-top: var(--space-3);
+  }
+
+  /* Three-row iOS-style swipeable category bar on mobile */
+  .category-bar {
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+  }
+
+  .category-bar-row {
+    margin-inline: auto;
+  }
+
+  .confession-feed {
+    gap: var(--space-4);
+  }
+
+  .confession-card:hover {
+    transform: none;
+  }
+
+  .confession-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .reaction-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    gap: 2px;
+    border-radius: 18px;
+  }
+
+  .reaction-btn {
+    min-height: 44px;
+    padding: 0.25rem;
+    border-radius: 14px;
+  }
+
+  .share-card-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .detail-card .reaction-bar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .detail-card .reaction-btn {
+    flex: 1 1 auto;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .editorial-header {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .editorial-body {
+    padding-block: var(--space-6) var(--space-10);
+    gap: var(--space-6);
+  }
+
+  .detail-shell {
+    padding-block: var(--space-6) var(--space-10);
+  }
+
+  .admin-topbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .admin-content {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .admin-account-email {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-create-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Touch targets >= 44px on mobile */
+  .btn,
+  .reaction-btn,
+  .share-card-btn,
+  .form-input,
+  .form-select {
+    min-height: 44px;
+  }
+
+  /* iOS-style floating liquid glass bottom navigation island */
+  .mobile-bottom-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 520;
+    width: min(360px, calc(100vw - 28px));
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(246, 241, 234, 0.52) 50%, rgba(255, 253, 249, 0.65) 100%);
+    backdrop-filter: blur(32px) saturate(210%);
+    -webkit-backdrop-filter: blur(32px) saturate(210%);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1.5px 0 rgba(28, 25, 23, 0.06),
+      0 18px 42px rgba(28, 25, 23, 0.16),
+      0 6px 16px rgba(28, 25, 23, 0.08);
+  }
+
+  .mobile-bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 5px 4px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .mobile-bottom-item:hover {
+    background-color: rgba(255, 255, 255, 0.45);
+    color: var(--text-primary);
+  }
+
+  .mobile-bottom-item:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-bottom-item svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+  }
+
+  .mobile-bottom-item.is-active {
+    background-color: rgba(255, 255, 255, 0.68);
+    color: var(--text-primary);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 1px 4px rgba(28, 25, 23, 0.06);
+  }
+
+  .mobile-bottom-item.is-active .nav-icon-fill {
+    fill: currentColor;
+  }
+
+  .mobile-bottom-item--primary {
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  .mobile-bottom-item--primary:hover {
+    background-color: rgba(20, 83, 45, 0.1);
+    color: var(--accent-primary);
+  }
+
+  /* Ensure footer and toast notifications clear the floating bottom island */
+  .site-footer {
+    padding-bottom: calc(var(--space-8) + 84px + env(safe-area-inset-bottom));
+  }
+
+  .toast-region {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
+  /* Bottom-sheet modal ergonomics on mobile */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog {
+    max-width: none;
+    max-height: 90dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(16px);
+  }
+
+  .modal-header {
+    padding: var(--space-4);
+  }
+
+  .modal-body {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .modal-footer {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .modal-footer--flush {
+    margin: var(--space-4) calc(var(--space-4) * -1) calc(var(--space-4) * -1);
+  }
+
+  .modal-backdrop--compact {
+    align-items: center;
+    padding: var(--space-3);
+  }
+
+  .share-modal-dialog {
+    max-width: min(360px, calc(100vw - 24px));
+    max-height: none;
+    overflow: hidden;
+    border-radius: 24px;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 0;
+    transform: translateY(8px);
+  }
+
+  .share-modal-dialog .modal-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .share-modal-dialog .modal-body {
+    padding: 0.75rem 1rem;
+    gap: 0;
+  }
+
+  .share-modal-dialog .modal-footer {
+    padding: 0.75rem 1rem;
+  }
+
+  .share-preview-image {
+    max-height: min(44dvh, 310px);
+  }
+
+  .share-modal-footer .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-cta-label {
+    display: none;
+  }
+
+  .header-actions .btn-primary {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 12px;
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--text-primary);
+  }
+
+  .header-actions .btn-primary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: transparent;
+  }
+
+  .header-cta-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-wordmark {
+    font-size: 1.25rem;
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+    padding-inline: var(--space-3);
+  }
+
+  .confession-card,
+  .detail-card {
+    padding: 0;
+  }
+
+  .confession-card-header,
+  .confession-body-wrap,
+  .confession-card-footer,
+  .detail-card .confession-card-header,
+  .detail-card .confession-body-wrap,
+  .detail-card .confession-card-footer {
+    padding-inline: var(--space-4);
+  }
+
+  .moderation-card {
+    padding: var(--space-4);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

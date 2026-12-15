@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator Sign In — JISU Confession</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <main class="admin-login-shell">
+      <section class="admin-login-card" aria-labelledby="admin-login-heading">
+        <div class="admin-login-header">
+          <p class="admin-login-kicker">JISU Confession</p>
+          <h1 id="admin-login-heading" class="admin-login-title">Administrator Sign In</h1>
+          <p class="admin-login-subtitle">
+            Moderation access is restricted to authorized campus administrators registered in
+            Supabase.
+          </p>
+        </div>
+
+        <div id="admin-config-notice" class="notice-banner notice-banner--warning hidden" role="status">
+          Supabase credentials are not configured yet. Update
+          <span class="mono-text">js/config/supabase.js</span> before signing in.
+        </div>
+
+        <form id="admin-login-form" class="admin-login-form" novalidate>
+          <div class="form-group">
+            <label for="admin-email" class="form-label">Administrator Email</label>
+            <input
+              type="email"
+              id="admin-email"
+              class="form-input"
+              autocomplete="email"
+              placeholder="moderator@university.edu"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="admin-password"
+              class="form-input"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <p id="admin-login-error" class="form-error hidden" role="alert"></p>
+
+          <button type="submit" id="admin-login-btn" class="btn btn-primary">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="admin-login-footer">
+          <a href="/" class="footer-link">&larr; Return to Public Feed</a>
+          <span>No public registration</span>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/admin/login.js"></script>
+  </body>
+</html>

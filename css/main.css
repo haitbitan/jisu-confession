@@ -1,0 +1,282 @@
+/* ==========================================================================
+   JISU Confession — Design System Foundation (main.css)
+   Aesthetic: Archival Warm Paper Editorial + Forest Ink
+   ========================================================================== */
+
+:root {
+  /* 60% Dominant Neutral Canvas */
+  --bg-canvas: #F7F4EE;
+  --bg-surface: #FBF9F5;
+
+  /* 30% Structural Surfaces & Typography */
+  --bg-subtle: #EBE6DF;
+  --bg-hover: #E3DDD3;
+  --text-primary: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #57534E;
+  --border-hairline: rgba(28, 25, 23, 0.12);
+  --border-strong: rgba(28, 25, 23, 0.24);
+
+  /* 10% Accent & Explicit Semantic Tones */
+  --accent-primary: #14532D;
+  --accent-hover: #0F3F22;
+  --accent-soft: rgba(20, 83, 45, 0.08);
+  --accent-contrast: #FBF9F5;
+
+  --status-approved-text: #14532D;
+  --status-approved-bg: rgba(20, 83, 45, 0.09);
+  --status-pending-text: #92400E;
+  --status-pending-bg: rgba(180, 83, 9, 0.10);
+  --status-rejected-text: #991B1B;
+  --status-rejected-bg: rgba(153, 27, 27, 0.09);
+
+  /* Typography (2 + 1 Font System) */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-hero: clamp(2.125rem, 4vw, 3.25rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Geometry & Elevation */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-modal: 0 20px 45px rgba(28, 25, 23, 0.16);
+  --focus-ring: 0 0 0 3px rgba(20, 83, 45, 0.28);
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1120px;
+  --prose-max: 68ch;
+  --header-height: 68px;
+}
+
+/* Category Color Palettes (WCAG AA compliant on warm paper & ivory surfaces) */
+.cat-theme--love {
+  --cat-accent: #9F1239;
+  --cat-tint: #FDF2F4;
+  --cat-border: rgba(159, 18, 57, 0.24);
+}
+
+.cat-theme--friendship {
+  --cat-accent: #1D4ED8;
+  --cat-tint: #F0F5FE;
+  --cat-border: rgba(29, 78, 216, 0.24);
+}
+
+.cat-theme--college-life {
+  --cat-accent: #14532D;
+  --cat-tint: #EEF6F1;
+  --cat-border: rgba(20, 83, 45, 0.24);
+}
+
+.cat-theme--funny {
+  --cat-accent: #B45309;
+  --cat-tint: #FEF7EC;
+  --cat-border: rgba(180, 83, 9, 0.26);
+}
+
+.cat-theme--secrets {
+  --cat-accent: #6D28D9;
+  --cat-tint: #F5F2FD;
+  --cat-border: rgba(109, 40, 217, 0.24);
+}
+
+.cat-theme--memories {
+  --cat-accent: #9A3412;
+  --cat-tint: #FDF4EF;
+  --cat-border: rgba(154, 52, 18, 0.24);
+}
+
+.cat-theme--confessions {
+  --cat-accent: #0F766E;
+  --cat-tint: #EFF9F8;
+  --cat-border: rgba(15, 118, 110, 0.24);
+}
+
+.cat-theme--others {
+  --cat-accent: #334155;
+  --cat-tint: #F2F4F7;
+  --cat-border: rgba(51, 65, 85, 0.24);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(255, 254, 250, 0.95) 0%, rgba(255, 254, 250, 0) 46%),
+    radial-gradient(circle at 88% 12%, rgba(238, 229, 214, 0.55) 0%, rgba(238, 229, 214, 0) 50%),
+    linear-gradient(180deg, #FFFDF9 0%, #FCF8F0 36%, #F6F0E4 72%, #F1EAE0 100%);
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Accessibility & Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.prose-container {
+  width: 100%;
+  max-width: var(--prose-max);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
