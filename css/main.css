@@ -4,28 +4,28 @@
    ========================================================================== */
 
 :root {
-  /* 60% Dominant Neutral Canvas */
-  --bg-canvas: #F7F4EE;
-  --bg-surface: #FBF9F5;
+  /* 60% Dominant Neutral Canvas (Strawberry Milk & Cream) */
+  --bg-canvas: #FFF6F8;
+  --bg-surface: #FFFDFD;
 
   /* 30% Structural Surfaces & Typography */
-  --bg-subtle: #EBE6DF;
-  --bg-hover: #E3DDD3;
-  --text-primary: #1C1917;
-  --text-secondary: #44403C;
-  --text-muted: #57534E;
-  --border-hairline: rgba(28, 25, 23, 0.12);
-  --border-strong: rgba(28, 25, 23, 0.24);
+  --bg-subtle: #FCE8EE;
+  --bg-hover: #F8D7E2;
+  --text-primary: #3B1C24;
+  --text-secondary: #6B3D4A;
+  --text-muted: #8C5564;
+  --border-hairline: rgba(189, 52, 94, 0.14);
+  --border-strong: rgba(189, 52, 94, 0.28);
 
-  /* 10% Accent & Explicit Semantic Tones */
-  --accent-primary: #14532D;
-  --accent-hover: #0F3F22;
-  --accent-soft: rgba(20, 83, 45, 0.08);
-  --accent-contrast: #FBF9F5;
+  /* 10% Accent & Explicit Semantic Tones (Rich Strawberry Red & Soft Pink) */
+  --accent-primary: #D32F53;
+  --accent-hover: #B71C3D;
+  --accent-soft: rgba(211, 47, 83, 0.08);
+  --accent-contrast: #FFFDFD;
 
-  --status-approved-text: #14532D;
-  --status-approved-bg: rgba(20, 83, 45, 0.09);
-  --status-pending-text: #92400E;
+  --status-approved-text: #BE185D;
+  --status-approved-bg: rgba(190, 24, 93, 0.09);
+  --status-pending-text: #B45309;
   --status-pending-bg: rgba(180, 83, 9, 0.10);
   --status-rejected-text: #991B1B;
   --status-rejected-bg: rgba(153, 27, 27, 0.09);
@@ -151,9 +151,9 @@ body {
   min-height: 100vh;
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(255, 254, 250, 0.95) 0%, rgba(255, 254, 250, 0) 46%),
-    radial-gradient(circle at 88% 12%, rgba(238, 229, 214, 0.55) 0%, rgba(238, 229, 214, 0) 50%),
-    linear-gradient(180deg, #FFFDF9 0%, #FCF8F0 36%, #F6F0E4 72%, #F1EAE0 100%);
+    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 48%),
+    radial-gradient(circle at 92% 14%, rgba(248, 180, 200, 0.42) 0%, rgba(248, 180, 200, 0) 52%),
+    linear-gradient(180deg, #FFF8FA 0%, #FFF0F3 38%, #FCE4EC 74%, #F8D7E2 100%);
   background-repeat: no-repeat;
   color: var(--text-primary);
   font-family: var(--font-body);
