@@ -9,8 +9,8 @@ import { createClient } from '@supabase/supabase-js';
  * SECURITY RULE: Never place service-role keys, database passwords, or admin credentials here.
  * Browser access is safely bounded by PostgreSQL column-level privileges and Row Level Security.
  */
-const PLACEHOLDER_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const PLACEHOLDER_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+const PLACEHOLDER_URL = 'https://pbztnhtcbmgcgvzsrwtz.supabase.co';
+const PLACEHOLDER_KEY = 'sb_publishable_8sEkSbvZY50mdKPOG10AFA_9xUHO_te';
 
 const env = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {};
 
