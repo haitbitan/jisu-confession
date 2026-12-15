@@ -38,7 +38,7 @@
 }
 
 .nav-links {
-  display: none;
+  display: flex;
   grid-column: 3;
   grid-row: 1;
   justify-self: end;

@@ -2,58 +2,12 @@
    JISU Confession — Responsive Breakpoints (responsive.css)
    ========================================================================== */
 
-@media (max-width: 1120px) {
-  .stats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 960px) {
-
   .confession-feed {
     grid-template-columns: 1fr;
   }
-
-  .settings-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .category-create-form {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    z-index: 600;
-    width: 260px;
-    transform: translateX(-100%);
-    transition: transform var(--transition-base);
-    box-shadow: var(--shadow-modal);
-  }
-
-  .admin-sidebar.is-open {
-    transform: translateX(0);
-  }
-
-  .admin-sidebar-backdrop.is-open {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 550;
-    background-color: rgba(28, 25, 23, 0.45);
-  }
-
-  .admin-sidebar-toggle {
-    display: inline-flex;
-  }
 }
+
 
 @media (max-width: 768px) {
   :root {
@@ -212,26 +166,6 @@
 
   .detail-shell {
     padding-block: var(--space-6) var(--space-10);
-  }
-
-  .admin-topbar {
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .admin-content {
-    padding: var(--space-5) var(--space-4);
-  }
-
-  .admin-account-email {
-    display: none;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .category-create-form {
-    grid-template-columns: 1fr;
   }
 
   /* Touch targets >= 44px on mobile */
@@ -434,13 +368,5 @@
   .detail-card .confession-body-wrap,
   .detail-card .confession-card-footer {
     padding-inline: var(--space-4);
-  }
-
-  .moderation-card {
-    padding: var(--space-4);
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
   }
 }
