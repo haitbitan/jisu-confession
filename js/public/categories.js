@@ -17,45 +17,44 @@ export async function loadActiveCategories() {
   return fetchActiveCategories();
 }
 
+function buildCategoryButton(label, themeClass, isActive, onClick) {
+  const btn = createTextElement('button', `category-tab ${themeClass}`.trim());
+  btn.type = 'button';
+  btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  if (isActive) btn.classList.add('is-active');
+
+  const ring = createTextElement('span', 'category-tab-ring');
+  ring.setAttribute('aria-hidden', 'true');
+  ring.appendChild(createTextElement('span', 'category-tab-dot'));
+  btn.appendChild(ring);
+
+  btn.appendChild(createTextElement('span', 'category-tab-label', label));
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
 export function renderCategoryFilterBar(containerEl, categories, activeCategoryId, onSelect) {
   if (!containerEl) return;
   clearElement(containerEl);
 
-  const buttons = [];
+  const rowEl = createTextElement('div', 'category-bar-row');
 
-  const allBtn = createTextElement('button', 'category-tab', 'All');
-  allBtn.type = 'button';
-  allBtn.setAttribute('aria-pressed', activeCategoryId === '' ? 'true' : 'false');
-  if (activeCategoryId === '') allBtn.classList.add('is-active');
-  allBtn.addEventListener('click', () => onSelect(''));
-  buttons.push(allBtn);
+  rowEl.appendChild(
+    buildCategoryButton('All', '', activeCategoryId === '', () => onSelect(''))
+  );
 
   for (const cat of categories) {
-    const btn = createTextElement('button', `category-tab ${getCategoryThemeClass(cat)}`, cat.name);
-    btn.type = 'button';
-    const isActive = activeCategoryId === cat.id;
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    if (isActive) btn.classList.add('is-active');
-    btn.addEventListener('click', () => onSelect(cat.id));
-    buttons.push(btn);
+    rowEl.appendChild(
+      buildCategoryButton(
+        cat.name,
+        getCategoryThemeClass(cat),
+        activeCategoryId === cat.id,
+        () => onSelect(cat.id)
+      )
+    );
   }
 
-  const rowCount = Math.min(3, buttons.length);
-  const baseCount = Math.floor(buttons.length / rowCount);
-  const remainder = buttons.length % rowCount;
-  let offset = 0;
-
-  for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
-    const countForRow = baseCount + (rowIndex < remainder ? 1 : 0);
-    const rowEl = createTextElement('div', 'category-bar-row');
-
-    for (let i = 0; i < countForRow; i += 1) {
-      rowEl.appendChild(buttons[offset + i]);
-    }
-
-    offset += countForRow;
-    containerEl.appendChild(rowEl);
-  }
+  containerEl.appendChild(rowEl);
 }
 
 export function populateCategorySelect(selectEl, categories, selectedId = '') {

@@ -1,4 +1,8 @@
+import { initPageMotion } from './motion.js';
+
 function initAboutPage() {
+  initPageMotion();
+
   const toggleBtn = document.getElementById('mobile-nav-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
   if (!toggleBtn || !drawer) return;

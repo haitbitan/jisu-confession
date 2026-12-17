@@ -65,9 +65,12 @@
   --shadow-modal: 0 20px 45px rgba(28, 25, 23, 0.16);
   --focus-ring: 0 0 0 3px rgba(20, 83, 45, 0.28);
 
-  /* Motion */
-  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-base: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Motion — iOS Spring Damping Curves */
+  --spring-snappy: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --spring-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--spring-snappy);
+  --transition-base: 320ms var(--spring-snappy);
 
   /* Layout */
   --container-max: 1120px;
@@ -183,6 +186,12 @@ textarea {
   color: inherit;
 }
 
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
 button {
   cursor: pointer;
 }
@@ -287,9 +296,9 @@ ol {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Subtle page arrival transition */
+  /* Subtle iOS-like page arrival transition (opacity-only so body never traps position: fixed elements) */
   body {
-    animation: pageArrival 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: pageArrival 320ms var(--spring-gentle);
   }
 
   @keyframes pageArrival {
@@ -301,32 +310,32 @@ ol {
     }
   }
 
-  /* Reveal Elements: Gentle opacity transition + slight 16px upward ease-in */
+  /* Reveal Elements: Smooth spring-damped entrance */
   html.js-motion .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(16px) scale(0.985);
     transition:
-      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 580ms var(--spring-gentle),
+      transform 580ms var(--spring-gentle);
     transition-delay: var(--reveal-delay, 0ms);
     will-change: opacity, transform;
   }
 
   html.js-motion .reveal-on-scroll.is-revealed {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     will-change: auto;
   }
 
   /* Stagger Group Helpers for cards and lists */
   html.js-motion .stagger-group > .reveal-on-scroll:nth-child(1) { transition-delay: 0ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(2) { transition-delay: 75ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(3) { transition-delay: 150ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(4) { transition-delay: 225ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(5) { transition-delay: 300ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(6) { transition-delay: 375ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(7) { transition-delay: 450ms; }
-  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(8) { transition-delay: 525ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(2) { transition-delay: 70ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(3) { transition-delay: 140ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(4) { transition-delay: 210ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(5) { transition-delay: 280ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(6) { transition-delay: 350ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(7) { transition-delay: 420ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(8) { transition-delay: 490ms; }
 }
 
 @media (prefers-reduced-motion: reduce) {

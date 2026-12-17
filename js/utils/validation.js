@@ -132,9 +132,22 @@ export function showToast(regionEl, message, variant = 'info') {
   closeBtn.textContent = '×';
 
   let timerId = null;
+  let dismissed = false;
   const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
     if (timerId) window.clearTimeout(timerId);
-    if (toast.parentNode) toast.parentNode.removeChild(toast);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !toast.parentNode) {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+      return;
+    }
+    toast.classList.add('is-leaving');
+    window.setTimeout(() => {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 220);
   };
 
   closeBtn.addEventListener('click', dismiss);

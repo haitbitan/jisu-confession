@@ -90,6 +90,36 @@ async function initHomePage() {
     modalController.openModal();
   }
 
+  let searchTimer = null;
+
+  const resetFilters = () => {
+    if (searchTimer) {
+      window.clearTimeout(searchTimer);
+      searchTimer = null;
+    }
+    state.activeCategoryId = '';
+    state.searchQuery = '';
+    state.page = 1;
+    state.totalCount = 0;
+    state.loadedCount = 0;
+    state.hasMore = false;
+
+    if (searchInputEl) {
+      searchInputEl.value = '';
+    }
+    if (searchClearEl) {
+      searchClearEl.classList.add('hidden');
+    }
+
+    renderCategoryFilterBar(
+      categoryBarEl,
+      state.categories,
+      state.activeCategoryId,
+      handleCategorySelect
+    );
+    loadFeed({ append: false });
+  };
+
   const loadFeed = async ({ append = false } = {}) => {
     if (state.loading) return;
 
@@ -137,19 +167,10 @@ async function initHomePage() {
             ? 'Try clearing your search terms or selecting a different category.'
             : 'Approved campus stories will appear here once reviewed by an administrator.',
           actionLabel: hasFilters ? 'Reset Filters' : 'Submit First Confession',
+          variant: hasFilters ? 'search' : 'empty',
           onAction: () => {
             if (hasFilters) {
-              state.activeCategoryId = '';
-              state.searchQuery = '';
-              if (searchInputEl) searchInputEl.value = '';
-              if (searchClearEl) searchClearEl.classList.add('hidden');
-              renderCategoryFilterBar(
-                categoryBarEl,
-                state.categories,
-                state.activeCategoryId,
-                handleCategorySelect
-              );
-              loadFeed({ append: false });
+              resetFilters();
             } else if (modalController) {
               modalController.openModal();
             }
@@ -182,6 +203,7 @@ async function initHomePage() {
             ? 'Open your Supabase Dashboard SQL Editor and run 001_initial_schema.sql, 002_rls_policies.sql, and seed.sql from the supabase/ folder.'
             : msg,
           actionLabel: 'Retry',
+          variant: 'error',
           onAction: () => loadFeed({ append: false }),
         });
       }
@@ -201,7 +223,6 @@ async function initHomePage() {
   }
 
   if (searchInputEl) {
-    let searchTimer = null;
     searchInputEl.addEventListener('input', () => {
       const val = searchInputEl.value;
       if (searchClearEl) {

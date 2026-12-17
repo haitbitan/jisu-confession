@@ -3,6 +3,7 @@ import { fetchApprovedConfessionById } from '../services/confession-service.js';
 import { createEmptyReactionCounts, fetchReactionCounts } from '../services/reaction-service.js';
 import { clearElement, isValidUuid, showToast } from '../utils/validation.js';
 import { buildConfessionCard, renderFeedSkeletons, renderStatePanel } from './feed.js';
+import { initPageMotion, observeNewReveals } from './motion.js';
 
 function setupMobileNav() {
   const toggleBtn = document.getElementById('mobile-nav-toggle');
@@ -23,6 +24,7 @@ function setupMobileNav() {
 }
 
 async function initConfessionDetailPage() {
+  initPageMotion();
   setupMobileNav();
 
   const containerEl = document.getElementById('detail-container');
@@ -60,6 +62,7 @@ async function initConfessionDetailPage() {
       title: 'Confession not found',
       copy: 'This confession link is invalid or unavailable.',
       actionLabel: 'Browse Approved Feed',
+      variant: 'error',
       onAction: () => {
         window.location.href = '/';
       },
@@ -78,6 +81,7 @@ async function initConfessionDetailPage() {
         title: 'Confession unavailable',
         copy: 'This confession may still be awaiting moderation review, or it may have been removed.',
         actionLabel: 'Return to Feed',
+        variant: 'error',
         onAction: () => {
           window.location.href = '/';
         },
@@ -95,6 +99,7 @@ async function initConfessionDetailPage() {
     });
     card.classList.add('detail-card');
     containerEl.appendChild(card);
+    observeNewReveals(containerEl);
 
     if (shareBtnEl) shareBtnEl.classList.remove('hidden');
   } catch (err) {
@@ -102,6 +107,7 @@ async function initConfessionDetailPage() {
       title: 'Unable to load confession',
       copy: err && err.message ? err.message : 'A network error occurred while retrieving this confession.',
       actionLabel: 'Retry',
+      variant: 'error',
       onAction: () => initConfessionDetailPage(),
     });
   }

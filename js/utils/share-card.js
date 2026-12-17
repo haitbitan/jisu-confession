@@ -95,6 +95,66 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
   ctx.closePath();
 }
 
+function drawInstagramFooterIcons(ctx, startX, centerY) {
+  ctx.save();
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // 1. Filled Strawberry Heart
+  ctx.save();
+  ctx.translate(startX, centerY - 17);
+  ctx.scale(1.45, 1.45);
+  ctx.beginPath();
+  ctx.moveTo(12, 21.35);
+  ctx.bezierCurveTo(10.55, 20.03, 2, 14.36, 2, 8.5);
+  ctx.bezierCurveTo(2, 5.42, 4.42, 3, 7.5, 3);
+  ctx.bezierCurveTo(9.24, 3, 10.91, 3.81, 12, 5.09);
+  ctx.bezierCurveTo(13.09, 3.81, 14.76, 3, 16.5, 3);
+  ctx.bezierCurveTo(19.58, 3, 22, 5.42, 22, 8.5);
+  ctx.bezierCurveTo(22, 14.36, 13.45, 20.03, 12, 21.35);
+  ctx.closePath();
+  ctx.fillStyle = '#D32F53';
+  ctx.fill();
+  ctx.restore();
+
+  // 2. Comment Bubble
+  ctx.save();
+  ctx.translate(startX + 58, centerY - 17);
+  ctx.scale(1.42, 1.42);
+  ctx.strokeStyle = '#3B1C24';
+  ctx.beginPath();
+  ctx.moveTo(21, 11.5);
+  ctx.bezierCurveTo(21, 16.47, 16.97, 20.5, 12, 20.5);
+  ctx.bezierCurveTo(10.56, 20.5, 9.19, 20.16, 7.98, 19.56);
+  ctx.lineTo(3, 21);
+  ctx.lineTo(4.56, 16.52);
+  ctx.bezierCurveTo(3.58, 15.08, 3, 13.35, 3, 11.5);
+  ctx.bezierCurveTo(3, 6.53, 7.03, 2.5, 12, 2.5);
+  ctx.bezierCurveTo(16.97, 2.5, 21, 6.53, 21, 11.5);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+
+  // 3. Paper-Plane Share
+  ctx.save();
+  ctx.translate(startX + 116, centerY - 17);
+  ctx.scale(1.42, 1.42);
+  ctx.strokeStyle = '#3B1C24';
+  ctx.beginPath();
+  ctx.moveTo(22, 2);
+  ctx.lineTo(11, 13);
+  ctx.moveTo(22, 2);
+  ctx.lineTo(15, 22);
+  ctx.lineTo(11, 13);
+  ctx.lineTo(2, 9);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.restore();
+}
+
 export async function renderConfessionShareImage(confession) {
   if (document.fonts && document.fonts.ready) {
     try {
@@ -107,18 +167,21 @@ export async function renderConfessionShareImage(confession) {
   // Strict 4:5 Instagram Portrait Post Ratio (1080 x 1350)
   const canvasWidth = 1080;
   const canvasHeight = 1350;
-  const outerPad = 48;
-  const cardX = outerPad;
-  const cardY = outerPad;
-  const cardWidth = canvasWidth - outerPad * 2; // 984
-  const cardHeight = canvasHeight - outerPad * 2; // 1254
-  const cardRadius = 42;
+  const cardX = 60;
+  const cardY = 72;
+  const cardWidth = canvasWidth - cardX * 2; // 960
+  const cardHeight = canvasHeight - cardY * 2; // 1206
+  const cardRadius = 48;
 
-  const innerPadX = 84;
-  const topHeaderY = cardY + 80;
-  const footerY = cardY + cardHeight - 80;
-  const maxTextBottom = footerY - 64;
-  const availableBodyHeight = maxTextBottom - (topHeaderY + 120);
+  const innerPadX = 76;
+  const leftX = cardX + innerPadX; // 136
+  const rightX = cardX + cardWidth - innerPadX; // 944
+  const macBarHeight = 82;
+  const postHeaderHeight = 132;
+  const bodyTopY = cardY + macBarHeight + postHeaderHeight + 48; // 334
+  const footerLineY = cardY + cardHeight - 138; // 1140
+  const maxTextBottom = footerLineY - 46; // 1094
+  const availableBodyHeight = maxTextBottom - bodyTopY; // 760
 
   const measureCanvas = document.createElement('canvas');
   const measureCtx = measureCanvas.getContext('2d');
@@ -127,18 +190,18 @@ export async function renderConfessionShareImage(confession) {
   }
 
   const fontSteps = [
-    { size: 66, lineHeight: 90 },
-    { size: 58, lineHeight: 80 },
-    { size: 50, lineHeight: 70 },
-    { size: 43, lineHeight: 60 },
-    { size: 37, lineHeight: 52 },
-    { size: 32, lineHeight: 45 },
-    { size: 28, lineHeight: 40 },
-    { size: 24, lineHeight: 35 },
+    { size: 62, lineHeight: 86 },
+    { size: 54, lineHeight: 76 },
+    { size: 46, lineHeight: 65 },
+    { size: 40, lineHeight: 56 },
+    { size: 35, lineHeight: 50 },
+    { size: 31, lineHeight: 44 },
+    { size: 27, lineHeight: 38 },
+    { size: 24, lineHeight: 34 },
   ];
 
   const totalTextLength = typeof confession.content === 'string' ? confession.content.trim().length : 0;
-  const useDisplaySerif = totalTextLength <= 180;
+  const useDisplaySerif = totalTextLength <= 200;
   const bodyFontFamily = useDisplaySerif
     ? '"Fraunces", Georgia, serif'
     : '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
@@ -149,9 +212,9 @@ export async function renderConfessionShareImage(confession) {
   else if (totalTextLength > 900) startIndex = 4;
   else if (totalTextLength > 600) startIndex = 3;
   else if (totalTextLength > 320) startIndex = 2;
-  else if (totalTextLength > 160) startIndex = 1;
+  else if (totalTextLength > 170) startIndex = 1;
 
-  const textMaxWidth = cardWidth - innerPadX * 2;
+  const textMaxWidth = cardWidth - innerPadX * 2; // 808
   let selectedFont = fontSteps[fontSteps.length - 1];
   let wrappedLines = [];
 
@@ -181,125 +244,225 @@ export async function renderConfessionShareImage(confession) {
 
   const palette = getCategoryPalette(confession.categories);
 
-  // Outer liquid glass background with rich multi-stop category gradients and glowing orbs
+  // 1. Strawberry-Milk + Category-Tinted Ambient Backdrop
   const bgGrad = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
-  bgGrad.addColorStop(0, palette.tint);
-  bgGrad.addColorStop(0.35, '#F9F4EB');
-  bgGrad.addColorStop(0.7, palette.mat);
-  bgGrad.addColorStop(1, '#EFE7DA');
+  bgGrad.addColorStop(0, '#FFF7F9');
+  bgGrad.addColorStop(0.38, '#FFEBF0');
+  bgGrad.addColorStop(0.75, '#FCE1EA');
+  bgGrad.addColorStop(1, '#F8D4E0');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-  // Organic glowing liquid glass orbs in the background
+  // Soft radial light blooms
   ctx.save();
-  const orb1 = ctx.createRadialGradient(250, 300, 20, 250, 300, 450);
-  orb1.addColorStop(0, palette.tint);
+  const orb1 = ctx.createRadialGradient(200, 180, 20, 200, 180, 520);
+  orb1.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
   orb1.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = orb1;
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-  const orb2 = ctx.createRadialGradient(850, 1050, 30, 850, 1050, 500);
-  orb2.addColorStop(0, palette.accentDark);
+  const orb2 = ctx.createRadialGradient(880, 1140, 30, 880, 1140, 540);
+  orb2.addColorStop(0, palette.accent);
   orb2.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.globalAlpha = 0.12;
   ctx.fillStyle = orb2;
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
   ctx.restore();
 
-  // Card drop shadow + frosted liquid glass translucent surface
+  // 2. macOS + iOS Frosted Liquid Glass Card Shell
   ctx.save();
-  ctx.shadowColor = 'rgba(28, 25, 23, 0.16)';
-  ctx.shadowBlur = 52;
-  ctx.shadowOffsetY = 18;
+  ctx.shadowColor = 'rgba(59, 28, 36, 0.14)';
+  ctx.shadowBlur = 56;
+  ctx.shadowOffsetY = 22;
   drawRoundedRect(ctx, cardX, cardY, cardWidth, cardHeight, cardRadius);
   const cardFillGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardHeight);
-  cardFillGrad.addColorStop(0, 'rgba(255, 255, 255, 0.82)');
-  cardFillGrad.addColorStop(0.5, 'rgba(255, 254, 252, 0.72)');
-  cardFillGrad.addColorStop(1, 'rgba(250, 246, 240, 0.78)');
+  cardFillGrad.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
+  cardFillGrad.addColorStop(0.55, 'rgba(255, 252, 253, 0.90)');
+  cardFillGrad.addColorStop(1, 'rgba(255, 245, 248, 0.92)');
   ctx.fillStyle = cardFillGrad;
   ctx.fill();
   ctx.restore();
 
-  // Clip interior elements cleanly to rounded card geometry
+  // Clip interior elements cleanly inside card radius
   ctx.save();
   drawRoundedRect(ctx, cardX, cardY, cardWidth, cardHeight, cardRadius);
   ctx.clip();
 
-  // Inner liquid glass tint overlay
-  ctx.save();
-  const innerTint = ctx.createRadialGradient(cardX + cardWidth / 2, cardY + cardHeight / 2, 50, cardX + cardWidth / 2, cardY + cardHeight / 2, cardWidth * 0.7);
-  innerTint.addColorStop(0, palette.tint);
-  innerTint.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = innerTint;
-  ctx.fillRect(cardX, cardY, cardWidth, cardHeight);
-  ctx.restore();
+  // 3. macOS Window Titlebar Strip
+  ctx.fillStyle = 'rgba(255, 253, 254, 0.72)';
+  ctx.fillRect(cardX, cardY, cardWidth, macBarHeight);
 
-  // Specular frosted glass top reflection highlight
-  ctx.save();
-  const specGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + 240);
-  specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-  specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = specGrad;
-  ctx.fillRect(cardX, cardY, cardWidth, 240);
-  ctx.restore();
+  const barCenterY = cardY + macBarHeight / 2;
+  const macDots = [
+    { x: leftX - 10, color: '#FF5F57' },
+    { x: leftX + 20, color: '#FEBC2E' },
+    { x: leftX + 50, color: '#28C840' },
+  ];
+  for (const dot of macDots) {
+    ctx.beginPath();
+    ctx.arc(dot.x, barCenterY, 9.5, 0, Math.PI * 2);
+    ctx.fillStyle = dot.color;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+    ctx.stroke();
+  }
 
-  // Top Header: Category Tag & Confession ID (Larger, crisper secondary text)
-  const leftX = cardX + innerPadX;
-  const rightX = cardX + cardWidth - innerPadX;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#8C5564';
+  ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('PHARMA CONFESSION · JISU', rightX, barCenterY);
+  ctx.textAlign = 'left';
+
+  // Hairline divider below macOS titlebar
+  ctx.strokeStyle = 'rgba(189, 52, 94, 0.11)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cardX, cardY + macBarHeight);
+  ctx.lineTo(cardX + cardWidth, cardY + macBarHeight);
+  ctx.stroke();
+
+  // 4. Instagram Story-Ring Post Header
+  const headerTopY = cardY + macBarHeight;
+  const headerGrad = ctx.createLinearGradient(cardX, headerTopY, cardX, headerTopY + postHeaderHeight);
+  headerGrad.addColorStop(0, palette.tint);
+  headerGrad.addColorStop(1, 'rgba(255, 253, 253, 0.35)');
+  ctx.fillStyle = headerGrad;
+  ctx.fillRect(cardX, headerTopY, cardWidth, postHeaderHeight);
+
+  const avatarR = 36;
+  const avatarCx = leftX + avatarR;
+  const avatarCy = headerTopY + postHeaderHeight / 2;
+
+  // Story-ring outer gradient border
+  const ringGrad = ctx.createLinearGradient(
+    avatarCx - avatarR,
+    avatarCy - avatarR,
+    avatarCx + avatarR,
+    avatarCy + avatarR
+  );
+  ringGrad.addColorStop(0, palette.accent);
+  ringGrad.addColorStop(1, '#F4728E');
+  ctx.beginPath();
+  ctx.arc(avatarCx, avatarCy, avatarR, 0, Math.PI * 2);
+  ctx.fillStyle = ringGrad;
+  ctx.fill();
+
+  // White inner spacer ring
+  ctx.beginPath();
+  ctx.arc(avatarCx, avatarCy, avatarR - 4, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFDFD';
+  ctx.fill();
+
+  // Category tinted inner circle
+  ctx.beginPath();
+  ctx.arc(avatarCx, avatarCy, avatarR - 8, 0, Math.PI * 2);
+  ctx.fillStyle = palette.tint;
+  ctx.fill();
+
+  // Monogram letter inside avatar
+  const rawCatName =
+    confession.categories && confession.categories.name ? confession.categories.name.trim() : 'Confession';
+  const initialChar = rawCatName.charAt(0).toUpperCase() || 'P';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = palette.accent;
+  ctx.font = '700 30px "Fraunces", Georgia, serif';
+  ctx.fillText(initialChar, avatarCx, avatarCy + 1);
+  ctx.textAlign = 'left';
+
+  // Category + Date + Confession ID beside avatar
+  const metaX = leftX + avatarR * 2 + 24;
   const idLabel = formatConfessionId(confession.id);
-  const categoryLabel =
-    confession.categories && confession.categories.name ? confession.categories.name.toUpperCase() : 'CONFESSION';
+  const dateLabel = formatDisplayDate(confession.created_at);
 
   ctx.textBaseline = 'top';
   ctx.fillStyle = palette.accent;
-  ctx.font = '700 32px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(categoryLabel, leftX, topHeaderY);
+  ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(rawCatName, metaX, headerTopY + 32);
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#57534E';
-  ctx.font = '600 32px "JetBrains Mono", monospace';
-  ctx.fillText(idLabel, rightX, topHeaderY);
-  ctx.textAlign = 'left';
+  if (dateLabel) {
+    const catWidth = ctx.measureText(rawCatName).width;
+    ctx.fillStyle = '#6B3D4A';
+    ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`  ·  ${dateLabel}`, metaX + catWidth, headerTopY + 35);
+  }
 
-  // Centered confession quote typography
+  ctx.fillStyle = '#8C5564';
+  ctx.font = '500 24px "JetBrains Mono", monospace';
+  ctx.fillText(idLabel, metaX, headerTopY + 74);
+
+  // Hairline divider below post header
+  ctx.strokeStyle = 'rgba(189, 52, 94, 0.10)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cardX, headerTopY + postHeaderHeight);
+  ctx.lineTo(cardX + cardWidth, headerTopY + postHeaderHeight);
+  ctx.stroke();
+
+  // 5. Editorial Confession Body
+  // Subtle opening quote watermark
+  ctx.save();
+  ctx.globalAlpha = 0.13;
+  ctx.fillStyle = palette.accent;
+  ctx.font = '700 116px "Fraunces", Georgia, serif';
+  ctx.textBaseline = 'top';
+  ctx.fillText('“', leftX - 8, bodyTopY - 34);
+  ctx.restore();
+
   const centerX = cardX + cardWidth / 2;
   const extraSpace = Math.max(0, availableBodyHeight - bodyBlockHeight);
-  let cursorY = topHeaderY + 104 + Math.floor(extraSpace * 0.42);
+  let cursorY = bodyTopY + Math.floor(extraSpace * 0.44);
 
   ctx.font = bodyFont;
-  ctx.fillStyle = '#1C1917';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#3B1C24';
+  ctx.textBaseline = 'top';
+  ctx.textAlign = useDisplaySerif ? 'center' : 'left';
+  const textDrawX = useDisplaySerif ? centerX : leftX;
 
   for (const line of wrappedLines) {
     if (cursorY + bodyLineHeight > maxTextBottom) break;
     if (line !== '') {
-      ctx.fillText(line, centerX, cursorY);
+      ctx.fillText(line, textDrawX, cursorY);
     }
     cursorY += bodyLineHeight;
   }
   ctx.textAlign = 'left';
 
-  // Bottom Footer: Institute watermark and date (Enlarged for high legibility)
-  const dateLabel = formatDisplayDate(confession.created_at);
+  // 6. Instagram-Style Bottom Footer Bar
+  ctx.strokeStyle = 'rgba(189, 52, 94, 0.12)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(leftX, footerLineY);
+  ctx.lineTo(rightX, footerLineY);
+  ctx.stroke();
 
-  ctx.fillStyle = '#1C1917';
-  ctx.font = '700 32px "Fraunces", Georgia, serif';
-  ctx.fillText('JISU Confession', leftX, footerY);
+  const footerCenterY = footerLineY + (cardY + cardHeight - footerLineY) / 2;
+  drawInstagramFooterIcons(ctx, leftX, footerCenterY);
 
-  if (dateLabel) {
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#57534E';
-    ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(dateLabel, rightX, footerY + 2);
-    ctx.textAlign = 'left';
-  }
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#3B1C24';
+  ctx.font = 'italic 700 32px "Fraunces", Georgia, serif';
+  ctx.fillText('Pharma Confession', rightX, footerLineY + 32);
+
+  ctx.fillStyle = '#8C5564';
+  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('JIS University · Department of Pharmacy', rightX, footerLineY + 74);
+  ctx.textAlign = 'left';
 
   ctx.restore();
 
-  // Perimeter hairline accent border in category palette color
+  // Crisp inner white highlight + outer category hairline border
+  drawRoundedRect(ctx, cardX + 1.5, cardY + 1.5, cardWidth - 3, cardHeight - 3, cardRadius - 1.5);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
   drawRoundedRect(ctx, cardX, cardY, cardWidth, cardHeight, cardRadius);
   ctx.strokeStyle = palette.border;
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 2.5;
   ctx.stroke();
 
   const blob = await new Promise((resolve, reject) => {
@@ -309,7 +472,7 @@ export async function renderConfessionShareImage(confession) {
     }, 'image/png');
   });
 
-  const filename = `jisu-confession-${idLabel.replace('#', '').toLowerCase()}.png`;
+  const filename = `pharma-confession-${idLabel.replace('#', '').toLowerCase()}.png`;
   return { blob, filename };
 }
 
@@ -328,7 +491,7 @@ function ensureShareModal(toastRegion) {
   const dialog = createTextElement('div', 'modal-dialog share-modal-dialog');
 
   const header = createTextElement('div', 'modal-header');
-  const title = createTextElement('h2', 'modal-title', 'Share Card');
+  const title = createTextElement('h2', 'modal-title', 'Share Story Card');
   title.id = 'share-card-modal-title';
 
   const closeBtn = createTextElement('button', 'modal-close share-modal-close');
@@ -385,7 +548,7 @@ function ensureShareModal(toastRegion) {
   let currentState = {
     objectUrl: null,
     blob: null,
-    filename: 'jisu-confession.png',
+    filename: 'pharma-confession.png',
     confessionIdLabel: '',
     lastFocused: null,
   };
@@ -452,8 +615,8 @@ function ensureShareModal(toastRegion) {
       try {
         await navigator.share({
           files: [file],
-          title: `JISU Confession ${currentState.confessionIdLabel}`,
-          text: `Read ${currentState.confessionIdLabel} on JISU Confession`,
+          title: `Pharma Confession ${currentState.confessionIdLabel}`,
+          text: `Read ${currentState.confessionIdLabel} on Pharma Confession`,
         });
         return;
       } catch (err) {

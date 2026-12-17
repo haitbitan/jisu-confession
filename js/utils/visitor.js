@@ -54,3 +54,17 @@ export function markLocalReactionChoice(confessionId, reactionType) {
     // Ignore storage quota errors; PostgreSQL unique constraint enforces actual uniqueness.
   }
 }
+
+export function clearLocalReactionChoice(confessionId) {
+  try {
+    const raw = window.localStorage.getItem(REACTED_MAP_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && Object.prototype.hasOwnProperty.call(parsed, confessionId)) {
+      delete parsed[confessionId];
+      window.localStorage.setItem(REACTED_MAP_KEY, JSON.stringify(parsed));
+    }
+  } catch {
+    // Ignore storage quota errors.
+  }
+}

@@ -31,7 +31,7 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand-wordmark">JISU Confession</a>
+        <a href="/" class="brand-wordmark">Pharma Confession</a>
 
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#feed" class="nav-link is-current">Feed</a>
@@ -56,10 +56,10 @@
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 6h18" />
-              <path d="M7 12h14" />
-              <path d="M3 18h14" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="pharmacy-icon-motif">
+              <path class="motif-top" d="M7 6h10a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v0a3 3 0 0 1 3-3z" />
+              <circle class="motif-pill" cx="12" cy="12" r="2.5" />
+              <path class="motif-bottom" d="M5 16h14a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2z" />
             </svg>
           </button>
         </div>
@@ -77,22 +77,95 @@
     <main id="main-content">
       <section class="hero-section reveal-on-scroll">
         <div class="container hero-grid">
-          <div class="hero-primary">
-            <p class="hero-kicker">JIS University · Department of Pharmacy</p>
-            <h1 class="hero-title">
-              Pharmacy voices, <span class="hero-title-accent">shared anonymously.</span>
-            </h1>
-            <p class="hero-subtitle">
-              A quiet, moderated confession board exclusively for JISU Pharmacy students.
-            </p>
-            <div class="hero-cta-row">
-              <button type="button" id="hero-submit-btn" class="btn btn-primary">
-                Submit Confession
-              </button>
-              <a href="/about.html#privacy" class="btn btn-secondary">
-                Privacy &amp; Rules
-              </a>
+          <div class="hero-mac-bar" aria-hidden="true">
+            <div class="hero-mac-dots">
+              <span class="mac-dot mac-dot--close"></span>
+              <span class="mac-dot mac-dot--min"></span>
+              <span class="mac-dot mac-dot--max"></span>
             </div>
+            <span class="hero-mac-title">Pharma Confession · JISU</span>
+            <span class="hero-mac-spacer"></span>
+          </div>
+
+          <div class="hero-content-grid">
+            <div class="hero-primary">
+              <div class="hero-ios-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  <path d="M12 8.8c-.65-.9-2.05-.9-2.65 0-.55.8-.25 1.95.65 2.7L12 13.3l2-1.8c.9-.75 1.2-1.9.65-2.7-.6-.9-2-.9-2.65 0Z" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <p class="hero-kicker">JIS University · Department of Pharmacy</p>
+              <h1 class="hero-title">
+                Pharmacy voices, <span class="hero-title-accent">shared anonymously.</span>
+              </h1>
+              <p class="hero-subtitle">
+                A quiet, moderated confession board exclusively for JISU Pharmacy students.
+              </p>
+              <div class="hero-cta-row">
+                <button type="button" id="hero-submit-btn" class="btn btn-primary hero-ios-btn">
+                  <svg class="hero-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span>Submit Confession</span>
+                </button>
+                <a href="/about.html#privacy" class="btn btn-secondary hero-ios-btn">
+                  Privacy &amp; Rules
+                </a>
+              </div>
+            </div>
+
+            <aside class="hero-ios-sheet" aria-label="How Pharma Confession works">
+              <div class="hero-sheet-header">
+                <span class="hero-sheet-label">How It Works</span>
+              </div>
+              <ul class="hero-sheet-list">
+                <li class="hero-sheet-row">
+                  <span class="hero-sheet-glyph" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </span>
+                  <div class="hero-sheet-copy">
+                    <strong>100% Anonymous</strong>
+                    <span>No sign-up, names, or tracking stored.</span>
+                  </div>
+                </li>
+                <li class="hero-sheet-row">
+                  <span class="hero-sheet-glyph" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                  </span>
+                  <div class="hero-sheet-copy">
+                    <strong>Reviewed Before Posting</strong>
+                    <span>Moderated to keep campus stories safe.</span>
+                  </div>
+                </li>
+                <li class="hero-sheet-row">
+                  <span class="hero-sheet-glyph" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                      <polyline points="16 6 12 2 8 6" />
+                      <line x1="12" y1="2" x2="12" y2="15" />
+                    </svg>
+                  </span>
+                  <div class="hero-sheet-copy">
+                    <strong>React &amp; Share Stories</strong>
+                    <span>Tap to react or export an Instagram card.</span>
+                  </div>
+                </li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="hero-ios-meta" aria-label="Platform highlights">
+            <span>100% Anonymous</span>
+            <span class="hero-ios-meta-sep" aria-hidden="true">·</span>
+            <span>Admin Moderated</span>
+            <span class="hero-ios-meta-sep" aria-hidden="true">·</span>
+            <span>No Sign-Up Required</span>
           </div>
         </div>
       </section>
@@ -107,8 +180,9 @@
 
           <div class="feed-toolbar">
             <div class="feed-search-row">
-              <div>
+              <div class="feed-heading-group">
                 <h2 id="feed-heading">Approved Confessions</h2>
+                <p class="feed-subheading">Browse campus stories, filter by mood, or search notes</p>
               </div>
 
               <div class="search-field-wrap">

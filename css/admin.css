@@ -126,12 +126,20 @@
   font-size: var(--text-sm);
   font-weight: 500;
   text-align: left;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color 200ms var(--spring-snappy),
+    color 200ms var(--spring-snappy),
+    border-color 200ms var(--spring-snappy),
+    transform 200ms var(--spring-snappy);
 }
 
 .admin-nav-btn:hover {
   background-color: var(--bg-subtle);
   color: var(--text-primary);
+}
+
+.admin-nav-btn:active {
+  transform: scale(0.965);
 }
 
 .admin-nav-btn.is-active {
@@ -193,6 +201,13 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
+  transition:
+    background-color 200ms var(--spring-snappy),
+    transform 220ms var(--spring-bounce);
+}
+
+.admin-sidebar-toggle:active {
+  transform: scale(0.91);
 }
 
 .admin-page-title {
@@ -232,6 +247,16 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
+  transition:
+    border-color 240ms var(--spring-snappy),
+    box-shadow 260ms var(--spring-snappy),
+    transform 260ms var(--spring-snappy);
+}
+
+.stat-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -6px rgba(28, 25, 23, 0.08);
 }
 
 .stat-label {
@@ -286,6 +311,17 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
+  transition:
+    border-color 240ms var(--spring-snappy),
+    box-shadow 260ms var(--spring-snappy),
+    transform 260ms var(--spring-snappy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .moderation-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 24px -6px rgba(28, 25, 23, 0.07);
+  }
 }
 
 .moderation-card-top {
@@ -475,7 +511,7 @@
     z-index: 600;
     width: 260px;
     transform: translateX(-100%);
-    transition: transform var(--transition-base);
+    transition: transform 360ms var(--spring-snappy);
     box-shadow: var(--shadow-modal);
   }
 
@@ -488,7 +524,9 @@
     position: fixed;
     inset: 0;
     z-index: 550;
-    background-color: rgba(28, 25, 23, 0.45);
+    background-color: rgba(28, 25, 23, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .admin-sidebar-toggle {

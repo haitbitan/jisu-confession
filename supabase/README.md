@@ -12,7 +12,8 @@ Apply files in the exact order below via the **Supabase Dashboard → SQL Editor
 
 1. `supabase/migrations/001_initial_schema.sql` — Creates `categories`, `confessions`, `reactions` (with `ON DELETE CASCADE`), `admin_users`, indexes, `public.is_admin()`, and `public.get_reaction_counts(uuid[])`.
 2. `supabase/migrations/002_rls_policies.sql` — Enables RLS, revokes default privileges, configures column-level `INSERT` grants on `confessions` and `reactions`, and creates non-recursive RLS policies.
-3. `supabase/seed.sql` — Inserts the 8 starter categories (`ON CONFLICT (slug) DO NOTHING`).
+3. `supabase/migrations/003_undo_reaction_rpc.sql` — Adds `public.remove_reaction(uuid, uuid, text)` so visitors can safely undo their own reaction without exposing `SELECT` or `DELETE` on `public.reactions`.
+4. `supabase/seed.sql` — Inserts the 8 starter categories (`ON CONFLICT (slug) DO NOTHING`).
 
 ---
 
@@ -60,6 +61,7 @@ Run these checks in the Supabase SQL Editor or via HTTP client after applying th
    - Querying `reactions` directly with the `anon` key fails / returns permission denied.
    - Calling `rpc('get_reaction_counts', { p_confession_ids: [...] })` returns only `(confession_id, reaction_type, total_count)` for approved confessions and never exposes `visitor_id`.
    - Submitting a second reaction with the same `(confession_id, visitor_id)` fails with unique-constraint error `23505`.
+   - Calling `rpc('remove_reaction', { p_confession_id, p_visitor_id })` removes only that visitor's reaction on an approved confession and returns `true`, allowing them to react again.
    - Submitting a reaction targeting a `pending` or `rejected` confession fails the RLS `WITH CHECK` policy.
 4. **Non-Admin Authenticated Users Are Blocked**:
    - Create a normal test user in Supabase Auth **without** adding their UUID to `public.admin_users`.

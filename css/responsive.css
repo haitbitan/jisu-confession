@@ -3,6 +3,27 @@
    ========================================================================== */
 
 @media (max-width: 960px) {
+  .hero-content-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .hero-primary {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .hero-cta-row {
+    justify-content: center;
+  }
+
+  .hero-ios-sheet {
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
   .confession-feed {
     grid-template-columns: 1fr;
   }
@@ -38,14 +59,34 @@
     padding-inline: var(--space-4);
   }
 
-  /* Compact Pharmacy hero card so the feed sits near the top of the mobile viewport */
+  /* Compact iOS Liquid Glass hero card on mobile */
   .hero-section {
     padding: var(--space-4) var(--space-4) var(--space-3);
   }
 
   .hero-grid {
-    padding: var(--space-6) var(--space-5);
-    border-radius: 24px;
+    padding: 0;
+    border-radius: 28px;
+  }
+
+  .hero-mac-bar {
+    display: none;
+  }
+
+  .hero-content-grid {
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    gap: 0;
+  }
+
+  .hero-ios-sheet {
+    display: none;
+  }
+
+  .hero-ios-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    margin-bottom: var(--space-3);
   }
 
   .hero-kicker {
@@ -59,13 +100,22 @@
   }
 
   .hero-subtitle {
-    font-size: var(--text-base);
-    line-height: 1.55;
+    font-size: 0.96875rem;
+    line-height: 1.5;
     margin-bottom: var(--space-5);
   }
 
   .hero-cta-row {
-    gap: var(--space-3);
+    gap: 0.625rem;
+  }
+
+  .hero-ios-meta {
+    display: flex;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    margin-top: 0;
+    border-top: 1px solid rgba(189, 52, 94, 0.1);
+    font-size: 0.75rem;
+    gap: 0.3rem 0.5rem;
   }
 
   .feed-section {
@@ -85,6 +135,10 @@
     gap: var(--space-3);
   }
 
+  .feed-heading-group {
+    align-items: center;
+  }
+
   .search-field-wrap {
     flex: 1 1 100%;
     max-width: none;
@@ -102,18 +156,43 @@
     padding-top: var(--space-3);
   }
 
-  /* Three-row iOS-style swipeable category bar on mobile */
+  /* Single-row Instagram-style swipeable story chips on mobile */
   .category-bar {
     margin-inline: calc(var(--space-4) * -1);
     padding-inline: var(--space-4);
   }
 
   .category-bar-row {
-    margin-inline: auto;
+    margin-inline: 0;
+    padding-right: var(--space-4);
+  }
+
+  .category-tab {
+    min-height: 44px;
+    padding: 0.4375rem 0.9375rem 0.4375rem 0.5rem;
   }
 
   .confession-feed {
     gap: var(--space-4);
+  }
+
+  .state-panel {
+    padding: 2.5rem 1.25rem;
+    border-radius: 18px;
+  }
+
+  .state-panel-title {
+    font-size: 1.125rem;
+  }
+
+  .state-panel-copy {
+    font-size: 0.875rem;
+    max-width: 34ch;
+  }
+
+  .state-panel-action {
+    min-height: 44px;
+    padding: 0.625rem 1.5rem;
   }
 
   .confession-card:hover {
@@ -221,10 +300,10 @@
     text-decoration: none;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     transition:
-      background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
-      color 220ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      background-color 240ms var(--spring-snappy),
+      color 240ms var(--spring-snappy),
+      transform 240ms var(--spring-bounce),
+      box-shadow 240ms var(--spring-snappy);
   }
 
   .mobile-bottom-item:hover,
@@ -237,18 +316,18 @@
   }
 
   .mobile-bottom-item.is-active svg {
-    transform: translateY(-1px) scale(1.08);
+    transform: translateY(-1px) scale(1.1);
   }
 
   .mobile-bottom-item:active {
-    transform: scale(0.93);
+    transform: scale(0.91);
   }
 
   .mobile-bottom-item svg {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 260ms var(--spring-bounce);
   }
 
   /* Ensure footer and toast notifications clear the floating bottom island */
@@ -275,7 +354,13 @@
     border-radius: 24px 24px 0 0;
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
-    transform: translateY(16px);
+    transform: translateY(100%) scale(1);
+    opacity: 1;
+    transition: transform 420ms var(--spring-snappy);
+  }
+
+  .modal-backdrop.is-open .modal-dialog {
+    transform: translateY(0) scale(1);
   }
 
   .modal-header {
@@ -307,7 +392,11 @@
     border-radius: 24px;
     border-bottom: 1px solid var(--border-strong);
     padding-bottom: 0;
-    transform: translateY(8px);
+    transform: translateY(14px) scale(0.95);
+    opacity: 0;
+    transition:
+      transform 360ms var(--spring-snappy),
+      opacity 260ms var(--spring-gentle);
   }
 
   .share-modal-dialog .modal-header {
@@ -366,14 +455,16 @@
   }
 
   .hero-cta-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
   }
 
   .hero-cta-row .btn {
     width: 100%;
-    padding-inline: var(--space-3);
+    min-height: 48px;
+    padding-inline: var(--space-4);
   }
 
   .confession-card,

@@ -1,5 +1,9 @@
 import { getSupabaseClient } from '../config/supabase.js';
-import { getOrCreateVisitorId, markLocalReactionChoice } from '../utils/visitor.js';
+import {
+  clearLocalReactionChoice,
+  getOrCreateVisitorId,
+  markLocalReactionChoice,
+} from '../utils/visitor.js';
 import { isValidUuid } from '../utils/validation.js';
 
 export const REACTION_DEFINITIONS = [
@@ -84,4 +88,39 @@ export async function submitReaction({ confessionId, reactionType }) {
 
   markLocalReactionChoice(confessionId, reactionType);
   return { ok: true, duplicate: false };
+}
+
+export async function removeReaction({ confessionId, reactionType = null }) {
+  if (!isValidUuid(confessionId)) {
+    throw new Error('Invalid confession identifier.');
+  }
+
+  if (reactionType !== null) {
+    const allowed = REACTION_DEFINITIONS.some((item) => item.type === reactionType);
+    if (!allowed) {
+      throw new Error('Invalid reaction type.');
+    }
+  }
+
+  const visitorId = getOrCreateVisitorId();
+  const supabase = getSupabaseClient();
+
+  const { data, error } = await supabase.rpc('remove_reaction', {
+    p_confession_id: confessionId,
+    p_visitor_id: visitorId,
+    p_reaction_type: reactionType,
+  });
+
+  if (error) {
+    const msg = String(error.message || '');
+    if (error.code === 'PGRST202' || error.code === '42883' || msg.includes('remove_reaction')) {
+      throw new Error(
+        'Undo reaction requires applying supabase/migrations/003_undo_reaction_rpc.sql in Supabase.'
+      );
+    }
+    throw error;
+  }
+
+  clearLocalReactionChoice(confessionId);
+  return { ok: true, removed: Boolean(data) };
 }
