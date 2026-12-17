@@ -18,7 +18,6 @@ export function initSubmissionModal({
   errorEl,
   submitBtnEl,
   successBannerEl,
-  submitAnotherBtnEl,
   toastRegion,
 }) {
   if (!modalEl || !formEl) return null;
@@ -87,15 +86,6 @@ export function initSubmissionModal({
 
   if (textareaEl) {
     textareaEl.addEventListener('input', updateCounter);
-  }
-
-  if (submitAnotherBtnEl) {
-    submitAnotherBtnEl.addEventListener('click', () => {
-      formEl.reset();
-      resetFeedback();
-      updateCounter();
-      if (categorySelectEl) categorySelectEl.focus();
-    });
   }
 
   formEl.addEventListener('submit', async (event) => {

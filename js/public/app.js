@@ -73,7 +73,6 @@ async function initHomePage() {
     errorEl: document.getElementById('confession-form-error'),
     submitBtnEl: document.getElementById('confession-submit-btn'),
     successBannerEl: document.getElementById('submission-success-panel'),
-    submitAnotherBtnEl: document.getElementById('submit-another-btn'),
     toastRegion: toastRegionEl,
   });
 
