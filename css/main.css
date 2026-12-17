@@ -146,6 +146,12 @@ html {
   overflow-x: clip;
 }
 
+/* Ensure anchor targets clear the sticky frosted header */
+:target,
+[id] {
+  scroll-margin-top: calc(var(--header-height, 68px) + var(--space-4));
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -270,13 +276,74 @@ ol {
   display: none !important;
 }
 
+/* ==========================================================================
+   Fluid Editorial Entrance Animations & Motion System
+   ========================================================================== */
+
+/* Baseline: All elements are completely visible by default (progressive enhancement) */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Subtle page arrival transition */
+  body {
+    animation: pageArrival 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes pageArrival {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Reveal Elements: Gentle opacity transition + slight 16px upward ease-in */
+  html.js-motion .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.js-motion .reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+  }
+
+  /* Stagger Group Helpers for cards and lists */
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(1) { transition-delay: 0ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(2) { transition-delay: 75ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(3) { transition-delay: 150ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(4) { transition-delay: 225ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(5) { transition-delay: 300ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(6) { transition-delay: 375ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(7) { transition-delay: 450ms; }
+  html.js-motion .stagger-group > .reveal-on-scroll:nth-child(8) { transition-delay: 525ms; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  .reveal-on-scroll,
+  html.js-motion .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
+

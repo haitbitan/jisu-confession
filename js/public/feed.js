@@ -14,6 +14,7 @@ import {
   formatDisplayDate,
   showToast,
 } from '../utils/validation.js';
+import { observeNewReveals } from './motion.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -130,7 +131,7 @@ function getConfessionBodyLengthClass(content) {
 
 export function buildConfessionCard(confession, initialCounts, { toastRegion, showPermalink = true } = {}) {
   const themeClass = getCategoryThemeClass(confession.categories);
-  const card = createTextElement('article', `confession-card ${themeClass}`);
+  const card = createTextElement('article', `confession-card reveal-on-scroll ${themeClass}`);
   card.dataset.confessionId = confession.id;
 
   const formattedId = formatConfessionId(confession.id);
@@ -293,4 +294,6 @@ export function renderConfessionList(
     const card = buildConfessionCard(confession, counts, { toastRegion, showPermalink: true });
     containerEl.appendChild(card);
   }
+
+  observeNewReveals(containerEl);
 }

@@ -56,21 +56,42 @@
 }
 
 .nav-link {
+  position: relative;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
   flex-shrink: 0;
-  padding-block: 0.375rem;
-  border-bottom: 2px solid transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  padding: 0.375rem 0.25rem;
+  transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.nav-link:hover,
-.nav-link.is-current {
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent-primary);
+  border-radius: var(--radius-pill);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
   color: var(--text-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.is-current::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-current {
+  color: var(--accent-primary);
   font-weight: 600;
-  border-bottom-color: var(--text-primary);
 }
 
 .header-actions {
@@ -159,6 +180,12 @@
 }
 
 .mobile-nav-toggle svg path {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease,
+    stroke 220ms ease;
   animation: strawberryGlowPulse 2.8s ease-in-out infinite;
 }
 
@@ -168,6 +195,24 @@
 
 .mobile-nav-toggle svg path:nth-child(3) {
   animation-delay: 0.9s;
+}
+
+/* Transform hamburger into close (X) icon when mobile drawer is expanded */
+.mobile-nav-toggle[aria-expanded="true"] svg path {
+  animation: none;
+}
+
+.mobile-nav-toggle[aria-expanded="true"] svg path:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-nav-toggle[aria-expanded="true"] svg path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.mobile-nav-toggle[aria-expanded="true"] svg path:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* Strawberry Glassmorphic Mobile Navigation Drawer */
@@ -184,9 +229,42 @@
   box-shadow: 0 14px 32px rgba(211, 47, 83, 0.12);
 }
 
+@keyframes drawerFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
 .mobile-nav-drawer.is-open {
   display: flex;
+  animation: drawerFadeSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes drawerLinkSlide {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-nav-drawer.is-open .mobile-nav-link {
+  animation: drawerLinkSlide 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mobile-nav-drawer.is-open .mobile-nav-link:nth-child(1) { animation-delay: 25ms; }
+.mobile-nav-drawer.is-open .mobile-nav-link:nth-child(2) { animation-delay: 50ms; }
+.mobile-nav-drawer.is-open .mobile-nav-link:nth-child(3) { animation-delay: 75ms; }
+.mobile-nav-drawer.is-open .mobile-nav-link:nth-child(4) { animation-delay: 100ms; }
+.mobile-nav-drawer.is-open .mobile-nav-link:nth-child(5) { animation-delay: 125ms; }
 
 .mobile-nav-link {
   display: flex;

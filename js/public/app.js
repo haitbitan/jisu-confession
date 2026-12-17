@@ -9,6 +9,7 @@ import {
 } from './categories.js';
 import { renderConfessionList, renderFeedSkeletons, renderStatePanel } from './feed.js';
 import { initSubmissionModal } from './submit.js';
+import { initPageMotion, observeNewReveals } from './motion.js';
 
 const state = {
   categories: [],
@@ -40,6 +41,7 @@ function setupMobileNav() {
 }
 
 async function initHomePage() {
+  initPageMotion();
   setupMobileNav();
 
   const configNoticeEl = document.getElementById('config-notice');
